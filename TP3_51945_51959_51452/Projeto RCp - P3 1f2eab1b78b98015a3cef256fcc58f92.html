@@ -1,0 +1,685 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Projeto RCp - P3</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 3px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-block;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1.25em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(50, 48, 44, 1);
+}
+.highlight-gray {
+	color: rgba(115, 114, 110, 1);
+	fill: rgba(115, 114, 110, 1);
+}
+.highlight-brown {
+	color: rgba(159, 107, 83, 1);
+	fill: rgba(159, 107, 83, 1);
+}
+.highlight-orange {
+	color: rgba(217, 115, 13, 1);
+	fill: rgba(217, 115, 13, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 145, 47, 1);
+	fill: rgba(203, 145, 47, 1);
+}
+.highlight-teal {
+	color: rgba(68, 131, 97, 1);
+	fill: rgba(68, 131, 97, 1);
+}
+.highlight-blue {
+	color: rgba(51, 126, 169, 1);
+	fill: rgba(51, 126, 169, 1);
+}
+.highlight-purple {
+	color: rgba(144, 101, 176, 1);
+	fill: rgba(144, 101, 176, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(205, 60, 58, 1);
+	fill: rgba(205, 60, 58, 1);
+}
+.highlight-default_background {
+	color: rgba(50, 48, 44, 1);
+}
+.highlight-gray_background {
+	background: rgba(248, 248, 247, 1);
+}
+.highlight-brown_background {
+	background: rgba(244, 238, 238, 1);
+}
+.highlight-orange_background {
+	background: rgba(251, 236, 221, 1);
+}
+.highlight-yellow_background {
+	background: rgba(251, 243, 219, 1);
+}
+.highlight-teal_background {
+	background: rgba(237, 243, 236, 1);
+}
+.highlight-blue_background {
+	background: rgba(231, 243, 248, 1);
+}
+.highlight-purple_background {
+	background: rgba(248, 243, 252, 1);
+}
+.highlight-pink_background {
+	background: rgba(252, 241, 246, 1);
+}
+.highlight-red_background {
+	background: rgba(253, 235, 236, 1);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(115, 114, 110, 1);
+	fill: rgba(115, 114, 110, 1);
+}
+.block-color-brown {
+	color: rgba(159, 107, 83, 1);
+	fill: rgba(159, 107, 83, 1);
+}
+.block-color-orange {
+	color: rgba(217, 115, 13, 1);
+	fill: rgba(217, 115, 13, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 145, 47, 1);
+	fill: rgba(203, 145, 47, 1);
+}
+.block-color-teal {
+	color: rgba(68, 131, 97, 1);
+	fill: rgba(68, 131, 97, 1);
+}
+.block-color-blue {
+	color: rgba(51, 126, 169, 1);
+	fill: rgba(51, 126, 169, 1);
+}
+.block-color-purple {
+	color: rgba(144, 101, 176, 1);
+	fill: rgba(144, 101, 176, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(205, 60, 58, 1);
+	fill: rgba(205, 60, 58, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(248, 248, 247, 1);
+}
+.block-color-brown_background {
+	background: rgba(244, 238, 238, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 236, 221, 1);
+}
+.block-color-yellow_background {
+	background: rgba(251, 243, 219, 1);
+}
+.block-color-teal_background {
+	background: rgba(237, 243, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(231, 243, 248, 1);
+}
+.block-color-purple_background {
+	background: rgba(248, 243, 252, 1);
+}
+.block-color-pink_background {
+	background: rgba(252, 241, 246, 1);
+}
+.block-color-red_background {
+	background: rgba(253, 235, 236, 1);
+}
+.select-value-color-uiBlue { background-color: undefined; }
+.select-value-color-pink { background-color: rgba(225, 136, 179, 0.27); }
+.select-value-color-purple { background-color: rgba(168, 129, 197, 0.27); }
+.select-value-color-green { background-color: rgba(123, 183, 129, 0.27); }
+.select-value-color-gray { background-color: rgba(84, 72, 49, 0.15); }
+.select-value-color-translucentGray { background-color: undefined; }
+.select-value-color-orange { background-color: rgba(224, 124, 57, 0.27); }
+.select-value-color-brown { background-color: rgba(210, 162, 141, 0.35); }
+.select-value-color-red { background-color: rgba(244, 171, 159, 0.4); }
+.select-value-color-yellow { background-color: rgba(236, 191, 66, 0.39); }
+.select-value-color-blue { background-color: rgba(93, 165, 206, 0.27); }
+.select-value-color-pageGlass { background-color: undefined; }
+.select-value-color-washGlass { background-color: undefined; }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="1f2eab1b-78b9-8015-a3ce-f256fcc58f92" class="page sans"><header><img class="page-cover-image" src="https://www.isel.pt/sites/default/files/001_imagens_isel/Logotipos/ISEL%202025/01_ISEL-Logotipo-RGB_Horizontal-Principal-900%E2%94%AC%E2%95%91.png" style="object-position:center 50%"/><div class="page-header-icon page-header-icon-with-cover"><span class="icon">☁️</span></div><h1 class="page-title">Projeto RCp - P3</h1><p class="page-description"></p></header><div class="page-body"><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="1f4eab1b-78b9-806a-9472-dd114c698d49"><div style="font-size:1.5em"><img class="icon" src="https://www.notion.so/icons/user-circle-filled_gray.svg"/></div><div style="width:100%"><p id="1f4eab1b-78b9-8074-b414-e964d89d0c06" class="">Gianni Floriddia - 51945</p><p id="1f4eab1b-78b9-8094-9856-e285d2f757b6" class="">Pedro Marques - 51959</p><p id="1f4eab1b-78b9-80bc-a29f-ecd271d45bd6" class="">Rodrigo Neves - 51452</p></div></figure><p id="1f4eab1b-78b9-8068-a806-cb9575c2a1ca" class="">
+</p><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="1f4eab1b-78b9-8074-b904-ecc6c7f15466"><div style="font-size:1.5em"><img class="icon" src="https://www.notion.so/icons/calendar-day_gray.svg"/></div><div style="width:100%"><p id="1f4eab1b-78b9-8005-9c9d-c07c6ec7b31e" class="">23/05/2025</p></div></figure><hr id="1f4eab1b-78b9-80db-ada6-d1c30aa7a046"/><nav id="1faeab1b-78b9-80a6-87f6-dafd0fbf7919" class="block-color-gray table_of_contents"><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#1fceab1b-78b9-80ce-b37f-ea44d59e8389">Introdução</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#1fceab1b-78b9-8036-a5cc-dcab66ab1407"><strong>1. Cálculos de Clientes e Planeamento de Sub-redes</strong></a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#1f4eab1b-78b9-8036-81d9-f50f30bdc40e">1.1 Cálculo do número de clientes</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#1f4eab1b-78b9-80bd-97ff-c7d5845d542c">Clientes LAN A:</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#1f4eab1b-78b9-80bf-bc5a-edbfb81cce42">Clientes LAN B:</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#1f4eab1b-78b9-80eb-bea4-f431da1d1974">1.2 Planeamento de sub-redes</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#1f4eab1b-78b9-80ff-9713-db9685be073c"><strong>2. Configurações</strong></a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#1f4eab1b-78b9-8052-87da-d2071107210d">LAN A (10.0.3.64/26)</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#1f4eab1b-78b9-8030-b94b-ed9127c745b4">LAN B (10.0.3.224/27)</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#1f4eab1b-78b9-807e-b5f3-c89b71f18b0d">LAN Server (10.0.3.128/26)</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#1f4eab1b-78b9-8008-af78-c895d0032179">R1</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#1f4eab1b-78b9-80e0-a67f-f890b499939d">R2</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#1f4eab1b-78b9-80cb-ba7a-ca5d45c684b2">R0 (Simulação de ISP)</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#1fbeab1b-78b9-8040-8a88-c46dd74969ed"><strong>3. Testes</strong></a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#1fceab1b-78b9-80bc-a4ba-d665f8ba7732">Pings:</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#1fbeab1b-78b9-806c-aecb-d9aebd7d9d96">Traceroutes</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#1fceab1b-78b9-8093-a5ca-d371cb3b7e25"><strong>4. Conclusões</strong></a></div></nav><hr id="1faeab1b-78b9-8013-8afe-f6d1b128b36d"/><h2 id="1fceab1b-78b9-80ce-b37f-ea44d59e8389" class="">Introdução</h2><p id="1fceab1b-78b9-8090-bf6f-ed516211aefd" class="">A terceira parte do projeto teve como objetivo expandir a infraestrutura da rede configurada anteriormente, realizando o <em>subnetting</em> adequado, configurando múltiplas LANs (clientes e servidores) e estabelecendo uma ligação com a Internet simulada. Esta fase também incluiu testes de conectividade e configurações de rotas estáticas entre os routers.</p><h2 id="1fceab1b-78b9-8036-a5cc-dcab66ab1407" class=""><strong>1. Cálculos de Clientes e Planeamento de Sub-redes</strong></h2><h3 id="1f4eab1b-78b9-8036-81d9-f50f30bdc40e" class="">1.1 Cálculo do número de clientes</h3><p id="1f4eab1b-78b9-809b-af00-c1ae4fb05b6b" class="">Somar o número de aluno dos elementos do grupo:</p><figure id="1e5eab1b-78b9-80e2-8cb0-f9ce3b44c5c9" class="equation"><style>@import url('https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>51945</mn><mo>+</mo><mn>51959</mn><mo>+</mo><mn>51452</mn><mo>=</mo><mn>155356</mn></mrow><annotation encoding="application/x-tex">51945 + 51959+ 51452 = 155356</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">51945</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">51959</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">51452</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">155356</span></span></span></span></span></div></figure><h3 id="1f4eab1b-78b9-80bd-97ff-c7d5845d542c" class="">Clientes LAN A:</h3><figure id="1e5eab1b-78b9-80e5-8d38-f6d24203a431" class="equation"><style>@import url('https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>C</mi><mi>l</mi><mi>i</mi><mi>e</mi><mi>n</mi><mi>t</mi><msub><mi>s</mi><mrow><mi>L</mi><mi>A</mi><msub><mi>N</mi><mi>A</mi></msub></mrow></msub><mo>=</mo><mi>m</mi><mi>a</mi><mi>x</mi><mo stretchy="false">(</mo><mn>20</mn><mo separator="true">,</mo><mo>∑</mo><mi>s</mi><mi>t</mi><mi>u</mi><mi>d</mi><mi>e</mi><mi>n</mi><mi>t</mi><mi>n</mi><mi>u</mi><mi>m</mi><mi>b</mi><mi>e</mi><msub><mi>r</mi><mi>k</mi></msub><mo stretchy="false">)</mo><mi>m</mi><mi>o</mi><mi>d</mi><mn>100</mn><mo stretchy="false">)</mo><mo>=</mo><mi>m</mi><mi>a</mi><mi>x</mi><mo stretchy="false">(</mo><mn>20</mn><mo separator="true">,</mo><mn>155356</mn><mtext> </mtext><mi>m</mi><mi>o</mi><mi>d</mi><mo stretchy="false">(</mo><mn>100</mn><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>=</mo><mn>56</mn></mrow><annotation encoding="application/x-tex">Clients_{LAN_A}= max(20, \sum studentnumber_k)mod100) = max(20,155356 \space mod(100)) = 56</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9447em;vertical-align:-0.2503em;"></span><span class="mord mathnormal" style="margin-right:0.01968em;">Cl</span><span class="mord mathnormal">i</span><span class="mord mathnormal">e</span><span class="mord mathnormal">n</span><span class="mord mathnormal">t</span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">L</span><span class="mord mathnormal mtight">A</span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.10903em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3448em;"><span style="top:-2.3567em;margin-left:-0.109em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight">A</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1433em;"><span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2503em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.6em;vertical-align:-0.55em;"></span><span class="mord mathnormal">ma</span><span class="mord mathnormal">x</span><span class="mopen">(</span><span class="mord">20</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-symbol large-op" style="position:relative;top:0em;">∑</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">s</span><span class="mord mathnormal">t</span><span class="mord mathnormal">u</span><span class="mord mathnormal">d</span><span class="mord mathnormal">e</span><span class="mord mathnormal">n</span><span class="mord mathnormal">t</span><span class="mord mathnormal">n</span><span class="mord mathnormal">u</span><span class="mord mathnormal">mb</span><span class="mord mathnormal">e</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.03148em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mord mathnormal">m</span><span class="mord mathnormal">o</span><span class="mord mathnormal">d</span><span class="mord">100</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">ma</span><span class="mord mathnormal">x</span><span class="mopen">(</span><span class="mord">20</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">155356</span><span class="mspace"> </span><span class="mord mathnormal">m</span><span class="mord mathnormal">o</span><span class="mord mathnormal">d</span><span class="mopen">(</span><span class="mord">100</span><span class="mclose">))</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">56</span></span></span></span></span></div></figure><h3 id="1f4eab1b-78b9-80bf-bc5a-edbfb81cce42" class="">Clientes LAN B:</h3><figure id="1f4eab1b-78b9-80a3-a029-fcfb1a6a2638" class="equation"><style>@import url('https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>C</mi><mi>l</mi><mi>i</mi><mi>e</mi><mi>n</mi><mi>t</mi><msub><mi>s</mi><mrow><mi>L</mi><mi>A</mi><msub><mi>N</mi><mi>B</mi></msub></mrow></msub><mo>=</mo><mfrac><mrow><mi>C</mi><mi>l</mi><mi>i</mi><mi>e</mi><mi>n</mi><mi>t</mi><msub><mi>s</mi><mrow><mi>L</mi><mi>A</mi><msub><mi>N</mi><mi>A</mi></msub></mrow></msub></mrow><mn>2</mn></mfrac><mo>=</mo><mfrac><mn>56</mn><mn>2</mn></mfrac><mo>=</mo><mn>28</mn></mrow><annotation encoding="application/x-tex">Clients_{LAN_B}=\frac{Clients_{LAN_A}}{2}=\frac{56}2=28</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9447em;vertical-align:-0.2503em;"></span><span class="mord mathnormal" style="margin-right:0.01968em;">Cl</span><span class="mord mathnormal">i</span><span class="mord mathnormal">e</span><span class="mord mathnormal">n</span><span class="mord mathnormal">t</span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">L</span><span class="mord mathnormal mtight">A</span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.10903em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3448em;"><span style="top:-2.3567em;margin-left:-0.109em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight" style="margin-right:0.05017em;">B</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1433em;"><span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2503em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0574em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.01968em;">Cl</span><span class="mord mathnormal">i</span><span class="mord mathnormal">e</span><span class="mord mathnormal">n</span><span class="mord mathnormal">t</span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">L</span><span class="mord mathnormal mtight">A</span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.10903em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3448em;"><span style="top:-2.3567em;margin-left:-0.109em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight">A</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1433em;"><span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2503em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">56</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">28</span></span></span></span></span></div></figure><h3 id="1f4eab1b-78b9-80eb-bea4-f431da1d1974" class="">1.2 Planeamento de sub-redes</h3><table id="1f4eab1b-78b9-80bf-9252-cc053a48b2e0" class="simple-table"><tbody><tr id="1f4eab1b-78b9-807a-85e9-dac1ec6675b3"><td id=";MxH" class="">Rede</td><td id="UiX`" class="">Hosts necessários</td><td id="@N~{" class="">Endereços totais</td><td id="=`kt" class="">Hosts úteis</td><td id="rz{q" class="">Máscara</td></tr><tr id="1f4eab1b-78b9-80f4-8307-d0e4ecede57a"><td id=";MxH" class=""><strong>LAN A</strong></td><td id="UiX`" class="">56 + 1 (router) = 57</td><td id="@N~{" class="">64</td><td id="=`kt" class="">62</td><td id="rz{q" class="">/26 (255.255.255.192)</td></tr><tr id="1f4eab1b-78b9-800e-86d5-ca83d3f88a6f"><td id=";MxH" class=""><strong>LAN B</strong></td><td id="UiX`" class="">28 + 1 (router) = 29</td><td id="@N~{" class="">32</td><td id="=`kt" class="">30</td><td id="rz{q" class="">/27 (255.255.255.224)</td></tr><tr id="1f4eab1b-78b9-806f-b9de-f5318e8d6402"><td id=";MxH" class=""><strong>Transit A</strong></td><td id="UiX`" class="">2 (R1 + R2)</td><td id="@N~{" class="">4</td><td id="=`kt" class="">2</td><td id="rz{q" class="">/30 (255.255.255.252)</td></tr><tr id="1f4eab1b-78b9-8040-a790-fbea4bbc1077"><td id=";MxH" class=""><strong>LAN Server</strong></td><td id="UiX`" class="">3+</td><td id="@N~{" class=""><em>maior restante</em></td><td id="=`kt" class="">—</td><td id="rz{q" class="">veremos abaixo</td></tr></tbody></table><div id="1fceab1b-78b9-80fe-b6b4-cf108bd78758" class="column-list"><div id="1fceab1b-78b9-80e1-9085-d98d8de689ff" style="width:43.75%" class="column"><p id="1f4eab1b-78b9-8070-94c8-d693bf89032f" class="">Para a LanA escolhemos utilizar a mascara /26 pois precisávamos de 57 hosts, tendo esta 62 hosts uteis, que é o menor numero possível após 57.</p><p id="1fceab1b-78b9-8061-bae8-fc8f32dc3e9a" class="">Para a LanB o procedimento foi o mesmo no entanto agora precisávamos de 29 hosts então optámos pela /27 que disponibiliza 30.</p><p id="1fceab1b-78b9-8087-93b6-eb29828e5f44" class="">Para o TransitA apenas precisamos de 2, R1 E R2, então basta utilizar uma /30 visto que esta possui exatamente esse número de hosts uteis</p></div><div id="1fceab1b-78b9-80a3-8a76-d175f303fdbd" style="width:56.25%" class="column"><table id="1fceab1b-78b9-80f4-832b-c440bc119638" class="simple-table"><tbody><tr id="d3c8b249-8d87-4e04-aa75-65c48961f087"><td id="GZey" class="">Mascara</td><td id="x~&gt;L" class="">Hosts totais</td><td id="brHI" class="">Hosts úteis</td></tr><tr id="94b24734-dcdd-41ba-8969-93bb6a74e468"><td id="GZey" class="">/30</td><td id="x~&gt;L" class="">4</td><td id="brHI" class="">2</td></tr><tr id="dcc39048-bf36-4de5-b98b-9ae2d7a8c5af"><td id="GZey" class="">/29</td><td id="x~&gt;L" class="">8</td><td id="brHI" class="">6</td></tr><tr id="1fceab1b-78b9-8046-b314-f9c4a6cacc5e"><td id="GZey" class="">/28</td><td id="x~&gt;L" class="">16</td><td id="brHI" class="">14</td></tr><tr id="1fceab1b-78b9-8065-9c41-d87e9542a921"><td id="GZey" class="">/27</td><td id="x~&gt;L" class="">32</td><td id="brHI" class="">30</td></tr><tr id="1fceab1b-78b9-8060-a226-e75c797f6f7c"><td id="GZey" class="">/26</td><td id="x~&gt;L" class="">64</td><td id="brHI" class="">62</td></tr><tr id="1fceab1b-78b9-8038-8c89-c0df4abb096f"><td id="GZey" class="">/25</td><td id="x~&gt;L" class="">128</td><td id="brHI" class="">126</td></tr><tr id="1fceab1b-78b9-805a-b553-d519349996c4"><td id="GZey" class="">/24</td><td id="x~&gt;L" class="">256</td><td id="brHI" class="">254</td></tr></tbody></table></div></div><h2 id="1f4eab1b-78b9-80ff-9713-db9685be073c" class=""><strong>2. Configurações</strong></h2><h3 id="1f4eab1b-78b9-8052-87da-d2071107210d" class="">LAN A (10.0.3.64/26)</h3><div id="1fceab1b-78b9-800b-86ec-fcd21d559765" class="column-list"><div id="1fceab1b-78b9-8001-a1e0-f0511417bf38" style="width:50%" class="column"><ul id="1f4eab1b-78b9-809d-95bc-e70a320a1626" class="bulleted-list"><li style="list-style-type:disc"><strong>Laptop0</strong><ul id="1f4eab1b-78b9-80b0-ad5f-c35f71f3fe60" class="bulleted-list"><li style="list-style-type:circle">IPv4 Address: 10.0.3.65</li></ul><ul id="1f4eab1b-78b9-8095-9b1d-edc77b60e3db" class="bulleted-list"><li style="list-style-type:circle">Subnet Mask: 255.255.255.192</li></ul><ul id="1f4eab1b-78b9-80b0-92eb-c28d3064cc26" class="bulleted-list"><li style="list-style-type:circle">Default Gateway: 10.0.3.126</li></ul></li></ul></div><div id="1fceab1b-78b9-804d-adee-ec82e2fa1ae6" style="width:50%" class="column"><ul id="1f4eab1b-78b9-8033-857b-e5d88475e109" class="bulleted-list"><li style="list-style-type:disc"><strong>PC0</strong><ul id="1f4eab1b-78b9-8013-b311-cf0181a98a83" class="bulleted-list"><li style="list-style-type:circle">IPv4 Address: 10.0.3.66</li></ul><ul id="1f4eab1b-78b9-8016-aa22-c52ca5ef9ba4" class="bulleted-list"><li style="list-style-type:circle">Subnet Mask: 255.255.255.192</li></ul><ul id="1f4eab1b-78b9-80b6-a105-e9c65e979d22" class="bulleted-list"><li style="list-style-type:circle">Default Gateway: 10.0.3.126</li></ul></li></ul></div></div><h3 id="1f4eab1b-78b9-8030-b94b-ed9127c745b4" class="">LAN B (10.0.3.224/27)</h3><div id="1fceab1b-78b9-8006-a9ff-f75ebc7a5541" class="column-list"><div id="1fceab1b-78b9-80e8-a7fd-cdb4268c847b" style="width:50%" class="column"><ul id="1f4eab1b-78b9-801f-9f4f-e38c157f0378" class="bulleted-list"><li style="list-style-type:disc"><strong>Laptop1</strong><ul id="1f4eab1b-78b9-801d-a930-fd472e9a7281" class="bulleted-list"><li style="list-style-type:circle">IPv4 Address: 10.0.3.225</li></ul><ul id="1f4eab1b-78b9-802e-a442-faeaede8608d" class="bulleted-list"><li style="list-style-type:circle">Subnet Mask: 255.255.255.224</li></ul><ul id="1f4eab1b-78b9-80b2-9c40-e6b1150adedd" class="bulleted-list"><li style="list-style-type:circle">Default Gateway: 10.0.3.254</li></ul></li></ul></div><div id="1fceab1b-78b9-8097-ba23-d8c72c5cc212" style="width:50%" class="column"><ul id="1f4eab1b-78b9-8084-94d8-c2e5b2afff0f" class="bulleted-list"><li style="list-style-type:disc"><strong>PC1</strong><ul id="1f4eab1b-78b9-8041-9d41-fb2e33930ca3" class="bulleted-list"><li style="list-style-type:circle">IPv4 Address: 10.0.3.226</li></ul><ul id="1f4eab1b-78b9-8044-81e6-ef9e519199ca" class="bulleted-list"><li style="list-style-type:circle">Subnet Mask: 255.255.255.224</li></ul><ul id="1f4eab1b-78b9-804b-8537-f74e2a1c0e53" class="bulleted-list"><li style="list-style-type:circle">Default Gateway: 10.0.3.254</li></ul></li></ul></div></div><h3 id="1f4eab1b-78b9-807e-b5f3-c89b71f18b0d" class="">LAN Server (10.0.3.128/26)</h3><div id="1f4eab1b-78b9-80d0-ae18-f46aac6cacf3" class="column-list"><div id="1f4eab1b-78b9-80b4-8536-d4ccb025ebc0" style="width:33.33333333333333%" class="column"><ul id="1f4eab1b-78b9-8020-91bf-e6606b5cdd95" class="bulleted-list"><li style="list-style-type:disc"><strong>Servidor 1 (DHCP)</strong><ul id="1f4eab1b-78b9-801a-9baa-dc20b6ec1dc9" class="bulleted-list"><li style="list-style-type:circle">IPv4 Address: <br/>10.0.3.130<br/></li></ul><ul id="1f4eab1b-78b9-80cd-9c6f-c622fabcfd68" class="bulleted-list"><li style="list-style-type:circle">Subnet Mask: 255.255.255.192</li></ul><ul id="1f4eab1b-78b9-80d2-af14-ef173380754a" class="bulleted-list"><li style="list-style-type:circle">Default Gateway: 10.0.3.129</li></ul></li></ul></div><div id="1fceab1b-78b9-80eb-97b8-c63f3724d730" style="width:33.33333333333333%" class="column"><ul id="1f4eab1b-78b9-80b2-8dbe-f0f63f3a65a0" class="bulleted-list"><li style="list-style-type:disc"><strong>Servidor 2 (DNS)</strong><ul id="1f4eab1b-78b9-80f2-9561-e9b3994a0db1" class="bulleted-list"><li style="list-style-type:circle">IPv4 Address: <br/>10.0.3.131<br/></li></ul><ul id="1f4eab1b-78b9-80d5-b684-ef1cc3b011e9" class="bulleted-list"><li style="list-style-type:circle">Subnet Mask: 255.255.255.192</li></ul><ul id="1f4eab1b-78b9-80da-a408-f25893b1de06" class="bulleted-list"><li style="list-style-type:circle">Default Gateway: 10.0.3.129</li></ul></li></ul></div><div id="1f4eab1b-78b9-80f1-b0cd-e411ccea88d0" style="width:33.33333333333333%" class="column"><ul id="1f4eab1b-78b9-805d-8cc1-cfeeb83f17ab" class="bulleted-list"><li style="list-style-type:disc"><strong>Servidor 3 (HTTP)</strong><ul id="1f4eab1b-78b9-80da-b334-d4197ded78b3" class="bulleted-list"><li style="list-style-type:circle">IPv4 Address: <br/>10.0.3.132<br/></li></ul><ul id="1f4eab1b-78b9-8075-bbf8-cbb9e5d67c86" class="bulleted-list"><li style="list-style-type:circle">Subnet Mask: 255.255.255.192</li></ul><ul id="1f4eab1b-78b9-80bb-bba9-c8d62b039964" class="bulleted-list"><li style="list-style-type:circle">Default Gateway: 10.0.3.129</li></ul></li></ul></div></div><h3 id="1f4eab1b-78b9-8008-af78-c895d0032179" class="">R1</h3><table id="1f4eab1b-78b9-8021-9711-e290c0a4de3a" class="simple-table"><tbody><tr id="1f4eab1b-78b9-80c3-a2c3-e841662204e6"><td id="IQMS" class="">Interface</td><td id=";w=O" class="">Rede/sub-rede</td><td id="fXJh" class="">IPv4 Address</td><td id="OyoL" class="">Subnet Mask</td></tr><tr id="1f4eab1b-78b9-807c-8d3b-da7b82cfe4d5"><td id="IQMS" class="">Fa0/0</td><td id=";w=O" class="">LAN A</td><td id="fXJh" class="">10.0.3.126</td><td id="OyoL" class="">255.255.255.192 (/26)</td></tr><tr id="1f4eab1b-78b9-803c-8135-d9b30ef2cb9b"><td id="IQMS" class="">Fa1/0</td><td id=";w=O" class="">LAN B</td><td id="fXJh" class="">10.0.3.254</td><td id="OyoL" class="">255.255.255.224 (/27)</td></tr><tr id="1f4eab1b-78b9-8014-ba76-da483455fd7f"><td id="IQMS" class="">Fa4/0</td><td id=";w=O" class="">Transit A (R1→R2)</td><td id="fXJh" class="">10.0.3.193</td><td id="OyoL" class="">255.255.255.252 (/30)</td></tr></tbody></table><ul id="1fbeab1b-78b9-80a9-a128-c249d5f0b9e4" class="bulleted-list"><li style="list-style-type:disc">Rota estática: 0.0.0.0/0 via 10.0.3.194 <br/>(tudo o que é proveniente das duas Lans é redirecionado para o R2)<br/><ul id="1fbeab1b-78b9-80c9-b581-f6a4b06a02f5" class="bulleted-list"><li style="list-style-type:circle"><code>#ip route 0.0.0.0 0.0.0.0 10.0.3.194</code></li></ul></li></ul><h3 id="1f4eab1b-78b9-80e0-a67f-f890b499939d" class="">R2</h3><table id="1f4eab1b-78b9-801c-ab3d-f964a3dad3ab" class="simple-table"><tbody><tr id="1f4eab1b-78b9-809b-b219-c00bc92c2fb0"><td id="_m&gt;o" class="">Interface</td><td id="HRk`" class="">Rede/sub-rede</td><td id="ejoT" class="">IPv4 Address</td><td id="U_c}" class="">Subnet Mask</td></tr><tr id="1f4eab1b-78b9-80dd-a359-c8e21f578e37"><td id="_m&gt;o" class="">Fa0/0</td><td id="HRk`" class="">LAN Server</td><td id="ejoT" class="">10.0.3.129</td><td id="U_c}" class="">255.255.255.192 (/26)</td></tr><tr id="1f4eab1b-78b9-80bc-853f-ec924855299b"><td id="_m&gt;o" class="">Fa1/0</td><td id="HRk`" class="">Simulação Internet</td><td id="ejoT" class="">8.8.8.2</td><td id="U_c}" class="">255.255.255.252 (/30)</td></tr><tr id="1f4eab1b-78b9-80a1-b0af-ffef6be854ac"><td id="_m&gt;o" class="">Fa5/0</td><td id="HRk`" class="">Transit A (R1←R2)</td><td id="ejoT" class="">10.0.3.194</td><td id="U_c}" class="">255.255.255.252 (/30)</td></tr></tbody></table><ul id="1fbeab1b-78b9-80d0-9b2d-c8ca773ec66d" class="bulleted-list"><li style="list-style-type:disc">Rota estática: 10.0.3.64/26 via 10.0.3.193 &amp;&amp; 10.0.3.224/27 via 10.0.3.193<br/>(Encaminhamento para as respetivas Lans)<br/><ul id="1fbeab1b-78b9-80b0-9db3-fcf2d36efa84" class="bulleted-list"><li style="list-style-type:circle"><code>#ip route 10.0.3.64 255.255.255.192 10.0.3.193</code>  A</li></ul><ul id="1fceab1b-78b9-80f5-9041-e73d9941885d" class="bulleted-list"><li style="list-style-type:circle"><code>#ip route 10.0.3.224 255.255.255.224 10.0.3.193</code>  B</li></ul></li></ul><h3 id="1f4eab1b-78b9-80cb-ba7a-ca5d45c684b2" class="">R0 (Simulação de ISP)</h3><ul id="1f4eab1b-78b9-80be-af1b-e9eb659dc36b" class="bulleted-list"><li style="list-style-type:disc">IPv4 Address: 8.8.8.1</li></ul><ul id="1f4eab1b-78b9-803d-a60d-de141cffa0fe" class="bulleted-list"><li style="list-style-type:disc">Subnet Mask: 255.255.255.252</li></ul><ul id="1f4eab1b-78b9-802f-923d-ea4759d9f445" class="bulleted-list"><li style="list-style-type:disc">Default Gateway: 8.8.8.2</li></ul><h2 id="1fbeab1b-78b9-8040-8a88-c46dd74969ed" class=""><strong>3. Testes</strong></h2><h3 id="1fceab1b-78b9-80bc-a4ba-d665f8ba7732" class="">Pings:</h3><div id="1fceab1b-78b9-80cf-91e7-da3651bba380" class="column-list"><div id="1fceab1b-78b9-8046-93fc-e5ebaedff4e6" style="width:50%" class="column"><figure id="1fbeab1b-78b9-8096-b43d-fcba31080981" class="image"><a href="image.png"><img style="width:399.94793701171875px" src="image.png"/></a><figcaption>Ping PC0 → LAN Server1</figcaption></figure><figure id="1fceab1b-78b9-8078-97e1-f6d167404772" class="image"><a href="Imagem_WhatsApp_2025-05-23_s_10.56.28_bc93a1b9.jpg"><img style="width:331.96875px" src="Imagem_WhatsApp_2025-05-23_s_10.56.28_bc93a1b9.jpg"/></a><figcaption>Ping Laptop1 → Server2</figcaption></figure></div><div id="1fceab1b-78b9-80e0-abeb-eebf068d3219" style="width:50%" class="column"><figure id="1fbeab1b-78b9-803d-b712-c6ab5c599704" class="image"><a href="image%201.png"><img style="width:399.94793701171875px" src="image%201.png"/></a><figcaption>Ping LAN Server2 → PC0</figcaption></figure><figure id="1fceab1b-78b9-8097-9125-d16f66ff66ba" class="image"><a href="Imagem_WhatsApp_2025-05-23_s_10.58.33_7fe4f51d.jpg"><img style="width:331.96875px" src="Imagem_WhatsApp_2025-05-23_s_10.58.33_7fe4f51d.jpg"/></a><figcaption>Ping Server3 → PC1</figcaption></figure></div></div><figure id="1fceab1b-78b9-8063-acba-dbc5cc7c428b" class="image"><a href="Imagem_WhatsApp_2025-05-23_s_10.59.49_4e40e4d8.jpg"><img style="width:443.9583435058594px" src="Imagem_WhatsApp_2025-05-23_s_10.59.49_4e40e4d8.jpg"/></a><figcaption>Ping Laptop0 → R0</figcaption></figure><h3 id="1fbeab1b-78b9-806c-aecb-d9aebd7d9d96" class="">Traceroutes</h3><div id="1fceab1b-78b9-8061-97bb-d79180727da9" class="column-list"><div id="1fceab1b-78b9-80e0-a903-e8df5faabb26" style="width:50%" class="column"><figure id="1fceab1b-78b9-8087-8171-d13b0495ab07" class="image"><a href="Imagem_WhatsApp_2025-05-23_s_11.05.30_8ae2c9bf.jpg"><img style="width:331.984375px" src="Imagem_WhatsApp_2025-05-23_s_11.05.30_8ae2c9bf.jpg"/></a><figcaption>Traceroute PC0 → Server 1</figcaption></figure></div><div id="1fceab1b-78b9-804d-848c-f453b57b44a7" style="width:50%" class="column"><figure id="1fceab1b-78b9-8055-ad28-d96744aa28e4" class="image"><a href="Imagem_WhatsApp_2025-05-23_s_11.06.58_bc1e3ac1.jpg"><img style="width:331.953125px" src="Imagem_WhatsApp_2025-05-23_s_11.06.58_bc1e3ac1.jpg"/></a><figcaption>Traceroute PC1 → Server 2</figcaption></figure></div></div><div id="1fceab1b-78b9-802c-ac7f-e6bbda040d9a" class="column-list"><div id="1fceab1b-78b9-80fa-954b-c3e7e6b12b66" style="width:50%" class="column"><figure id="1fceab1b-78b9-80ee-a692-f4c444d6fc1d" class="image"><a href="Imagem_WhatsApp_2025-05-23_s_11.08.11_4e8facff.jpg"><img style="width:331.953125px" src="Imagem_WhatsApp_2025-05-23_s_11.08.11_4e8facff.jpg"/></a><figcaption>Traceroute Server3 → PC0</figcaption></figure></div><div id="1fceab1b-78b9-805e-97a5-d16bdf8e16b3" style="width:50%" class="column"><figure id="1fceab1b-78b9-809f-b2de-c7622d38ad87" class="image"><a href="Imagem_WhatsApp_2025-05-23_s_11.09.27_eec63b3c.jpg"><img style="width:331.984375px" src="Imagem_WhatsApp_2025-05-23_s_11.09.27_eec63b3c.jpg"/></a><figcaption>Traceroute Server1 → Laptop1</figcaption></figure></div></div><div id="1fceab1b-78b9-8045-a8cd-fed1f57b6eb8" class="column-list"><div id="1fceab1b-78b9-8085-a47f-d2910c99eaa1" style="width:50%" class="column"><figure id="1fceab1b-78b9-80a5-80b9-ecca6d2a3e04" class="image"><a href="Imagem_WhatsApp_2025-05-23_s_11.10.44_cffb8f9f.jpg"><img style="width:331.96875px" src="Imagem_WhatsApp_2025-05-23_s_11.10.44_cffb8f9f.jpg"/></a><figcaption>Traceroute Laptop0 → R0</figcaption></figure></div><div id="1fceab1b-78b9-806e-a562-ee6dc3b32075" style="width:50%" class="column"><figure id="1fceab1b-78b9-80b1-997d-f69018c48729" class="image"><a href="Imagem_WhatsApp_2025-05-23_s_11.11.27_5a8a6afb.jpg"><img style="width:331.953125px" src="Imagem_WhatsApp_2025-05-23_s_11.11.27_5a8a6afb.jpg"/></a><figcaption>Traceroute Server2 → R0</figcaption></figure></div></div><h2 id="1fceab1b-78b9-8093-a5ca-d371cb3b7e25" class=""><strong>4. Conclusões</strong></h2><p id="1fceab1b-78b9-802d-b97d-ed364ffde607" class="">Nesta terceira parte do projeto foi possível aprofundar o conhecimento em <em>subnetting</em>, roteamento estático e ligação com uma rede externa simulada. A infraestrutura foi configurada com sucesso, permitindo conectividade entre os diferentes segmentos de rede e com a internet simulada. A estrutura de endereçamento revelou-se eficaz, permitindo expansão e organização da rede.<br/><br/></p><figure id="1fbeab1b-78b9-80b2-90dd-d6aaa0fe01d1" class="image"><a href="image%202.png"><img style="width:709.96533203125px" src="image%202.png"/></a><figcaption>Configuração Final</figcaption></figure><p id="1fceab1b-78b9-80d1-add9-d200d2f06644" class="">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

@@ -1,0 +1,690 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Projeto RCp - P4</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 3px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-block;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1.25em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(50, 48, 44, 1);
+}
+.highlight-gray {
+	color: rgba(115, 114, 110, 1);
+	fill: rgba(115, 114, 110, 1);
+}
+.highlight-brown {
+	color: rgba(159, 107, 83, 1);
+	fill: rgba(159, 107, 83, 1);
+}
+.highlight-orange {
+	color: rgba(217, 115, 13, 1);
+	fill: rgba(217, 115, 13, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 145, 47, 1);
+	fill: rgba(203, 145, 47, 1);
+}
+.highlight-teal {
+	color: rgba(68, 131, 97, 1);
+	fill: rgba(68, 131, 97, 1);
+}
+.highlight-blue {
+	color: rgba(51, 126, 169, 1);
+	fill: rgba(51, 126, 169, 1);
+}
+.highlight-purple {
+	color: rgba(144, 101, 176, 1);
+	fill: rgba(144, 101, 176, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(205, 60, 58, 1);
+	fill: rgba(205, 60, 58, 1);
+}
+.highlight-default_background {
+	color: rgba(50, 48, 44, 1);
+}
+.highlight-gray_background {
+	background: rgba(248, 248, 247, 1);
+}
+.highlight-brown_background {
+	background: rgba(244, 238, 238, 1);
+}
+.highlight-orange_background {
+	background: rgba(251, 236, 221, 1);
+}
+.highlight-yellow_background {
+	background: rgba(251, 243, 219, 1);
+}
+.highlight-teal_background {
+	background: rgba(237, 243, 236, 1);
+}
+.highlight-blue_background {
+	background: rgba(231, 243, 248, 1);
+}
+.highlight-purple_background {
+	background: rgba(248, 243, 252, 1);
+}
+.highlight-pink_background {
+	background: rgba(252, 241, 246, 1);
+}
+.highlight-red_background {
+	background: rgba(253, 235, 236, 1);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(115, 114, 110, 1);
+	fill: rgba(115, 114, 110, 1);
+}
+.block-color-brown {
+	color: rgba(159, 107, 83, 1);
+	fill: rgba(159, 107, 83, 1);
+}
+.block-color-orange {
+	color: rgba(217, 115, 13, 1);
+	fill: rgba(217, 115, 13, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 145, 47, 1);
+	fill: rgba(203, 145, 47, 1);
+}
+.block-color-teal {
+	color: rgba(68, 131, 97, 1);
+	fill: rgba(68, 131, 97, 1);
+}
+.block-color-blue {
+	color: rgba(51, 126, 169, 1);
+	fill: rgba(51, 126, 169, 1);
+}
+.block-color-purple {
+	color: rgba(144, 101, 176, 1);
+	fill: rgba(144, 101, 176, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(205, 60, 58, 1);
+	fill: rgba(205, 60, 58, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(248, 248, 247, 1);
+}
+.block-color-brown_background {
+	background: rgba(244, 238, 238, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 236, 221, 1);
+}
+.block-color-yellow_background {
+	background: rgba(251, 243, 219, 1);
+}
+.block-color-teal_background {
+	background: rgba(237, 243, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(231, 243, 248, 1);
+}
+.block-color-purple_background {
+	background: rgba(248, 243, 252, 1);
+}
+.block-color-pink_background {
+	background: rgba(252, 241, 246, 1);
+}
+.block-color-red_background {
+	background: rgba(253, 235, 236, 1);
+}
+.select-value-color-uiBlue { background-color: undefined; }
+.select-value-color-pink { background-color: rgba(225, 136, 179, 0.27); }
+.select-value-color-purple { background-color: rgba(168, 129, 197, 0.27); }
+.select-value-color-green { background-color: rgba(123, 183, 129, 0.27); }
+.select-value-color-gray { background-color: rgba(84, 72, 49, 0.15); }
+.select-value-color-translucentGray { background-color: undefined; }
+.select-value-color-orange { background-color: rgba(224, 124, 57, 0.27); }
+.select-value-color-brown { background-color: rgba(210, 162, 141, 0.35); }
+.select-value-color-red { background-color: rgba(244, 171, 159, 0.4); }
+.select-value-color-yellow { background-color: rgba(236, 191, 66, 0.39); }
+.select-value-color-blue { background-color: rgba(93, 165, 206, 0.27); }
+.select-value-color-pageGlass { background-color: undefined; }
+.select-value-color-washGlass { background-color: undefined; }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="1fbeab1b-78b9-804f-9970-c3b826b51d1c" class="page sans"><header><img class="page-cover-image" src="imagem_2025-05-23_162349668.png" style="object-position:center 50%"/><div class="page-header-icon page-header-icon-with-cover"><span class="icon">🖥️</span></div><h1 class="page-title">Projeto RCp - P4</h1><p class="page-description"></p></header><div class="page-body"><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="203eab1b-78b9-808e-8f91-f0ba056414ac"><div style="font-size:1.5em"><img class="icon" src="https://www.notion.so/icons/user-circle-filled_gray.svg"/></div><div style="width:100%"><p id="203eab1b-78b9-80e1-97cf-f0d1f084aaed" class="">Gianni Floriddia - 51945</p><p id="203eab1b-78b9-80ac-a0e6-d2d9ee53b6d8" class="">Pedro Marques - 51959</p><p id="203eab1b-78b9-80d3-95bd-fc368dc3709f" class="">Rodrigo Neves - 51452</p></div></figure><p id="203eab1b-78b9-808b-8818-db706e5d9adb" class="">
+</p><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="203eab1b-78b9-80b9-9622-f7df063de4f9"><div style="font-size:1.5em"><img class="icon" src="https://www.notion.so/icons/calendar-day_gray.svg"/></div><div style="width:100%"><p id="203eab1b-78b9-80f8-932d-f72bb86feb95" class="">05/05/2025</p></div></figure><hr id="203eab1b-78b9-80bb-9304-ca360dc803ff"/><nav id="203eab1b-78b9-80dd-8068-e30cb0a59352" class="block-color-gray table_of_contents"><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#203eab1b-78b9-8079-84fb-c2c95ffdde1d">Introdução</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#203eab1b-78b9-803c-a267-e5e9543116a4">1. Planeamento e Configuração</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#203eab1b-78b9-8099-a3f6-f8a2450cae6b">1.1 Infraestrutura existente utilizada</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#203eab1b-78b9-8039-9a7d-d22cf32fc2f1">1.2 Configuração do DHCP</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#203eab1b-78b9-809b-98af-dab843e8ea50">1.3 Configuração do DNS</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#203eab1b-78b9-80ee-aa18-e7c5898c5918">1.4 Configuração do Web Server</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#203eab1b-78b9-80a5-b509-c82d4d2a4f63">2. Testes e Verificações</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#203eab1b-78b9-8059-8dd0-e2ead35b15c3">2.1 Testes de DHCP</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#203eab1b-78b9-80bd-aada-f5003ed499f7">2.2 Testes de DNS</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#203eab1b-78b9-80be-bff4-c8e36ff19e03">2.3 Testes de Web</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#203eab1b-78b9-809c-b115-d63857a63c4a">3. Experimento ARP</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#203eab1b-78b9-8044-82f0-ee96b14db4f3">4. Conclusões</a></div></nav><h2 id="203eab1b-78b9-8079-84fb-c2c95ffdde1d" class="">Introdução</h2><p id="203eab1b-78b9-801f-9396-ff1aeb76f282" class="">Na Fase 4 do projeto, o objetivo foi introduzir serviços de rede essenciais — DHCP, DNS e Web — numa infraestrutura já funcional. A ideia foi tornar a rede mais próxima de um ambiente empresarial real, onde os dispositivos recebem configuração de rede automaticamente e podem aceder a serviços internos por nome, como um website institucional.</p><p id="203eab1b-78b9-805d-8d31-c6c0c1f9755e" class="">Além disso, realizou-se um pequeno experimento com o protocolo ARP para observar como os dispositivos aprendem os endereços físicos uns dos outros ao longo do tempo.</p><h2 id="203eab1b-78b9-803c-a267-e5e9543116a4" class="">1. Planeamento e Configuração</h2><h3 id="203eab1b-78b9-8099-a3f6-f8a2450cae6b" class="">1.1 Infraestrutura existente utilizada</h3><ul id="203eab1b-78b9-806b-b3a7-f3c8c4a5e844" class="bulleted-list"><li style="list-style-type:disc">A rede tinha já 3 segmentos principais: LAN A, LAN B e LAN Server, todos com IPs e máscaras bem definidos.</li></ul><ul id="203eab1b-78b9-8042-ae3d-d12cf83b7244" class="bulleted-list"><li style="list-style-type:disc">A LAN Server foi usada para hospedar os 3 servidores:<ul id="203eab1b-78b9-803c-aa50-f9a3a776d8fc" class="bulleted-list"><li style="list-style-type:circle">DHCP Server (10.0.3.130)</li></ul><ul id="203eab1b-78b9-8033-b239-f6aa3064c628" class="bulleted-list"><li style="list-style-type:circle">DNS Server (10.0.3.131)</li></ul><ul id="203eab1b-78b9-8063-9a9d-c512dd2f3276" class="bulleted-list"><li style="list-style-type:circle">Web Server (10.0.3.132)</li></ul></li></ul><h3 id="203eab1b-78b9-8039-9a7d-d22cf32fc2f1" class="">1.2 Configuração do DHCP</h3><p id="203eab1b-78b9-80d6-8bf8-d6877da5e2e3" class="">Ativamos o serviço DHCP no servidor 1 (10.0.3.130).</p><p id="203eab1b-78b9-8046-911c-f44936d3154f" class="">Criaram-se duas pools:</p><div id="203eab1b-78b9-805e-89fa-f0ef2d4efa05" class="column-list"><div id="203eab1b-78b9-80da-89bc-e3827531da10" style="width:50%" class="column"><p id="203eab1b-78b9-80d0-a696-cd32996ca7b0" class="">🔷 Pool da LAN A:</p><ul id="203eab1b-78b9-80b4-b038-e1d0614a9a0c" class="bulleted-list"><li style="list-style-type:disc">Sub-rede: 10.0.3.64/26</li></ul><ul id="203eab1b-78b9-80fc-b0cf-c53643da0fe8" class="bulleted-list"><li style="list-style-type:disc">Gateway: 10.0.3.126 (IP do R1 para LanA)</li></ul><ul id="203eab1b-78b9-80b7-bea0-cc738a6c66c7" class="bulleted-list"><li style="list-style-type:disc">DNS: 10.0.3.131</li></ul><ul id="203eab1b-78b9-8063-878c-f3868d61b8b7" class="bulleted-list"><li style="list-style-type:disc">Start IP: 10.0.3.66</li></ul><ul id="203eab1b-78b9-80ca-86ee-c379cb11ac62" class="bulleted-list"><li style="list-style-type:disc">Máscara: 255.255.255.192</li></ul><ul id="203eab1b-78b9-806a-b7be-c8002c39388d" class="bulleted-list"><li style="list-style-type:disc">Nº Máximo de utilizadores: 62</li></ul></div><div id="203eab1b-78b9-80f6-8a11-e22917265971" style="width:50%" class="column"><p id="203eab1b-78b9-80a0-b645-c11c4d14fc15" class="">🔷 Pool da LAN B:</p><ul id="203eab1b-78b9-8005-86d8-e3e7804ab25b" class="bulleted-list"><li style="list-style-type:disc">Sub-rede: 10.0.3.224/27</li></ul><ul id="203eab1b-78b9-80b2-b009-f3032a3d498f" class="bulleted-list"><li style="list-style-type:disc">Gateway: 10.0.3.225 (IP do R1 para LanB)</li></ul><ul id="203eab1b-78b9-80d5-8136-e343c9078959" class="bulleted-list"><li style="list-style-type:disc">DNS: 10.0.3.131</li></ul><ul id="203eab1b-78b9-804f-9b4b-f09a0c5cb951" class="bulleted-list"><li style="list-style-type:disc">Start IP: 10.0.3.226</li></ul><ul id="203eab1b-78b9-80cb-827e-f8d07bce68cb" class="bulleted-list"><li style="list-style-type:disc">Máscara: 255.255.255.224</li></ul><ul id="203eab1b-78b9-8098-97a6-d52a2b47a504" class="bulleted-list"><li style="list-style-type:disc">Nº Máximo: 30</li></ul></div></div><figure id="203eab1b-78b9-809c-b309-f124573765b8" class="image"><a href="Imagem_WhatsApp_2025-05-23_s_16.44.02_385f9444.jpg"><img style="width:364.9702453613281px" src="Imagem_WhatsApp_2025-05-23_s_16.44.02_385f9444.jpg"/></a></figure><h3 id="203eab1b-78b9-809b-98af-dab843e8ea50" class="">1.3 Configuração do DNS</h3><p id="203eab1b-78b9-809d-aba9-fbe08cfb309b" class="">No Servidor 2 (10.0.3.131), foi ativado o serviço DNS.</p><p id="203eab1b-78b9-8016-b712-f995e8d4adeb" class="">Criou-se um registo A com:</p><div id="203eab1b-78b9-8027-bb9d-e70275570187" class="column-list"><div id="203eab1b-78b9-8077-91d9-e0a3d9487d5a" style="width:37.5%" class="column"><ul id="203eab1b-78b9-802f-94c2-c7b82d6ca804" class="bulleted-list"><li style="list-style-type:disc">Name: <a href="http://www.company.com/">www.company.com</a></li></ul><ul id="203eab1b-78b9-80ad-b6ed-ece8e8fd6bf3" class="bulleted-list"><li style="list-style-type:disc">Address: 10.0.3.132</li></ul></div><div id="203eab1b-78b9-8074-986c-fd99df58eef6" style="width:62.5%" class="column"><figure id="203eab1b-78b9-80c3-89db-eb437da26c53" class="image"><a href="Imagem_WhatsApp_2025-05-23_s_17.35.17_b169ec85.jpg"><img style="width:432px" src="Imagem_WhatsApp_2025-05-23_s_17.35.17_b169ec85.jpg"/></a></figure></div></div><h3 id="203eab1b-78b9-80ee-aa18-e7c5898c5918" class="">1.4 Configuração do Web Server</h3><p id="203eab1b-78b9-8019-80ab-e35fbb56311f" class="">No Servidor 3 (10.0.3.132), confirmamos que o serviço HTTP estava ligado e o ficheiro index.html já estava carregado.</p><h2 id="203eab1b-78b9-80a5-b509-c82d4d2a4f63" class="">2. Testes e Verificações</h2><h3 id="203eab1b-78b9-8059-8dd0-e2ead35b15c3" class="">2.1 Testes de DHCP</h3><p id="203eab1b-78b9-804a-a9f4-cc0db1911db9" class="">Nos clientes (PCs e Laptops das LAN A e B), foram executados:</p><p id="203eab1b-78b9-809b-992c-ef88135e7ce6" class="">ipconfig /release<br/>ipconfig /renew<br/>ipconfig<br/></p><p id="203eab1b-78b9-8098-86b2-efadb32aa0eb" class="">Verificou-se que:</p><ul id="203eab1b-78b9-803d-8e3a-e4336c891ab0" class="bulleted-list"><li style="list-style-type:disc">O IP recebido pertence à sub-rede certa</li></ul><ul id="203eab1b-78b9-807a-ac3c-cb9aeb3fc28b" class="bulleted-list"><li style="list-style-type:disc">O Gateway é o IP do router da LAN</li></ul><ul id="203eab1b-78b9-80eb-8010-f3f3ae64eb0b" class="bulleted-list"><li style="list-style-type:disc">O DNS atribuído é o 10.0.3.131</li></ul><div id="203eab1b-78b9-8034-8a92-dd963026d731" class="column-list"><div id="203eab1b-78b9-806d-876d-c61852366309" style="width:43.75%" class="column"><figure id="203eab1b-78b9-80cf-be67-f0dce6d24642" class="image"><a href="Imagem_WhatsApp_2025-05-23_s_17.19.36_bcefec20.jpg"><img style="width:384px" src="Imagem_WhatsApp_2025-05-23_s_17.19.36_bcefec20.jpg"/></a></figure></div><div id="203eab1b-78b9-8004-bd52-f50f37eec837" style="width:56.25%" class="column"><figure id="203eab1b-78b9-80a0-b80a-de5cedc8a94a" class="image"><a href="Imagem_WhatsApp_2025-05-23_s_17.19.49_0d1252ae.jpg"><img style="width:336px" src="Imagem_WhatsApp_2025-05-23_s_17.19.49_0d1252ae.jpg"/></a></figure></div></div><h3 id="203eab1b-78b9-80bd-aada-f5003ed499f7" class="">2.2 Testes de DNS</h3><p id="203eab1b-78b9-80bd-aff7-cf074b9f148d" class="">Foi executado:</p><p id="203eab1b-78b9-8096-990c-c7a6b93909f8" class="">nslookup www.company.com<br/>ping www.company.com<br/></p><p id="203eab1b-78b9-8045-b90b-fa1e23cdcf7a" class="">Verificou-se que:</p><ul id="203eab1b-78b9-8082-ad5f-e9a2de30bd4b" class="bulleted-list"><li style="list-style-type:disc">O nome foi resolvido corretamente para 10.0.3.132</li></ul><ul id="203eab1b-78b9-80b0-baca-f04284865b46" class="bulleted-list"><li style="list-style-type:disc">O ping teve resposta do servidor web<figure id="203eab1b-78b9-80a4-bfd0-ec8e528dbb80" class="image"><a href="Imagem_WhatsApp_2025-05-23_s_17.23.53_661aefd7.jpg"><img style="width:432px" src="Imagem_WhatsApp_2025-05-23_s_17.23.53_661aefd7.jpg"/></a><figcaption>ping PC0 → www.company.com</figcaption></figure></li></ul><h3 id="203eab1b-78b9-80be-bff4-c8e36ff19e03" class="">2.3 Testes de Web</h3><p id="203eab1b-78b9-80d6-a7ba-cd52bc5591cd" class="">A página foi carregada com sucesso (index.html).</p><p id="203eab1b-78b9-80b7-8ed5-f16ca0434417" class="">Isto confirma que:</p><ul id="203eab1b-78b9-8010-bcd8-f4dfdd6eea21" class="bulleted-list"><li style="list-style-type:disc">O DNS funciona</li></ul><ul id="203eab1b-78b9-80c8-912a-d290ee362673" class="bulleted-list"><li style="list-style-type:disc">O HTTP server está acessível</li></ul><ul id="203eab1b-78b9-80a9-8b43-e034cecba818" class="bulleted-list"><li style="list-style-type:disc">O roteamento interno está correto</li></ul><figure id="203eab1b-78b9-80bd-b588-d98449a11d54" class="image"><a href="Imagem_WhatsApp_2025-05-23_s_17.24.31_8d5e5e57.jpg"><img style="width:331.953125px" src="Imagem_WhatsApp_2025-05-23_s_17.24.31_8d5e5e57.jpg"/></a><figcaption>abertura do <a href="http://www.company.com">www.company.com</a> através do Web Browser</figcaption></figure><h2 id="203eab1b-78b9-809c-b115-d63857a63c4a" class="">3. Experimento ARP</h2><div id="209eab1b-78b9-808a-b7cf-cd81e96a452e" class="column-list"><div id="209eab1b-78b9-8059-80c5-d6c8d5789003" style="width:50%" class="column"><p id="209eab1b-78b9-804b-8456-c56e78221863" class="">Após desligar a interface DHCP não existem entradas no ARP</p><p id="209eab1b-78b9-806e-8726-cc744b2be617" class="">
+</p><p id="209eab1b-78b9-8083-bb1f-e83dca9c7a72" class="">Ligámos então denovo e realizámos um ping, de um PC das lans para o DHCP server</p><p id="209eab1b-78b9-8019-b212-c28955ce63f8" class="">
+</p><p id="209eab1b-78b9-8093-bf78-e6ced415b62b" class="">
+</p><p id="209eab1b-78b9-8003-8fae-c9cecfad8672" class="">
+</p><p id="209eab1b-78b9-8032-9fa0-e67b19a3a5bd" class="">Assim, e como de esperado após este ping, a entrada do IP do PC já aparece.</p><p id="209eab1b-78b9-801f-82f4-e5f7d2ea0597" class="">Isso acontece porque o ARP só guarda endereços depois de uma comunicação.</p></div><div id="209eab1b-78b9-8039-a6c4-caf10fc745c5" style="width:50%" class="column"><figure id="209eab1b-78b9-8031-8859-f7ac2e0d5f50" class="image"><a href="image.png"><img style="width:198.640625px" src="image.png"/></a></figure><p id="209eab1b-78b9-8093-8bdf-d55b7f912e77" class="">
+</p><figure id="209eab1b-78b9-80d1-9e3a-cb809a1dbe51" class="image"><a href="Imagem_WhatsApp_2025-06-05_s_22.07.18_a6095ba4.jpg"><img style="width:456.484375px" src="Imagem_WhatsApp_2025-06-05_s_22.07.18_a6095ba4.jpg"/></a></figure><p id="209eab1b-78b9-8085-9705-dc08294998e3" class="">
+</p><figure id="209eab1b-78b9-80dc-804f-c08ed6c6b82f" class="image"><a href="Imagem_WhatsApp_2025-06-05_s_22.08.25_32696221.jpg"><img style="width:331.9375px" src="Imagem_WhatsApp_2025-06-05_s_22.08.25_32696221.jpg"/></a></figure></div></div><h2 id="203eab1b-78b9-8044-82f0-ee96b14db4f3" class="">4. Conclusões</h2><p id="203eab1b-78b9-804a-b3cc-c3bac410b5fd" class="">A Fase 4 do projeto permitiu consolidar o uso de serviços essenciais numa rede IP. Aprendemos a configurar DHCP centralizado com relay, atribuir nomes a máquinas com DNS e publicar páginas web localmente com um HTTP server. Com os testes, confirmou-se que os clientes podiam ser configurados automaticamente e aceder a recursos por nome. O teste ARP demonstrou ainda que a comunicação entre dispositivos é feita de forma dinâmica e eficiente.</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

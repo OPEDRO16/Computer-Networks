@@ -1,0 +1,746 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Projeto RCp - P1</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 3px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-block;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1.25em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(55, 53, 47, 1);
+}
+.highlight-gray {
+	color: rgba(120, 119, 116, 1);
+	fill: rgba(120, 119, 116, 1);
+}
+.highlight-brown {
+	color: rgba(159, 107, 83, 1);
+	fill: rgba(159, 107, 83, 1);
+}
+.highlight-orange {
+	color: rgba(217, 115, 13, 1);
+	fill: rgba(217, 115, 13, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 145, 47, 1);
+	fill: rgba(203, 145, 47, 1);
+}
+.highlight-teal {
+	color: rgba(68, 131, 97, 1);
+	fill: rgba(68, 131, 97, 1);
+}
+.highlight-blue {
+	color: rgba(51, 126, 169, 1);
+	fill: rgba(51, 126, 169, 1);
+}
+.highlight-purple {
+	color: rgba(144, 101, 176, 1);
+	fill: rgba(144, 101, 176, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(212, 76, 71, 1);
+	fill: rgba(212, 76, 71, 1);
+}
+.highlight-default_background {
+	color: rgba(55, 53, 47, 1);
+}
+.highlight-gray_background {
+	background: rgba(248, 248, 247, 1);
+}
+.highlight-brown_background {
+	background: rgba(244, 238, 238, 1);
+}
+.highlight-orange_background {
+	background: rgba(251, 236, 221, 1);
+}
+.highlight-yellow_background {
+	background: rgba(251, 243, 219, 1);
+}
+.highlight-teal_background {
+	background: rgba(237, 243, 236, 1);
+}
+.highlight-blue_background {
+	background: rgba(231, 243, 248, 1);
+}
+.highlight-purple_background {
+	background: rgba(248, 243, 252, 1);
+}
+.highlight-pink_background {
+	background: rgba(252, 241, 246, 1);
+}
+.highlight-red_background {
+	background: rgba(253, 235, 236, 1);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(120, 119, 116, 1);
+	fill: rgba(120, 119, 116, 1);
+}
+.block-color-brown {
+	color: rgba(159, 107, 83, 1);
+	fill: rgba(159, 107, 83, 1);
+}
+.block-color-orange {
+	color: rgba(217, 115, 13, 1);
+	fill: rgba(217, 115, 13, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 145, 47, 1);
+	fill: rgba(203, 145, 47, 1);
+}
+.block-color-teal {
+	color: rgba(68, 131, 97, 1);
+	fill: rgba(68, 131, 97, 1);
+}
+.block-color-blue {
+	color: rgba(51, 126, 169, 1);
+	fill: rgba(51, 126, 169, 1);
+}
+.block-color-purple {
+	color: rgba(144, 101, 176, 1);
+	fill: rgba(144, 101, 176, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(212, 76, 71, 1);
+	fill: rgba(212, 76, 71, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(248, 248, 247, 1);
+}
+.block-color-brown_background {
+	background: rgba(244, 238, 238, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 236, 221, 1);
+}
+.block-color-yellow_background {
+	background: rgba(251, 243, 219, 1);
+}
+.block-color-teal_background {
+	background: rgba(237, 243, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(231, 243, 248, 1);
+}
+.block-color-purple_background {
+	background: rgba(248, 243, 252, 1);
+}
+.block-color-pink_background {
+	background: rgba(252, 241, 246, 1);
+}
+.block-color-red_background {
+	background: rgba(253, 235, 236, 1);
+}
+.select-value-color-uiBlue { background-color: undefined; }
+.select-value-color-pink { background-color: rgba(225, 136, 179, 0.27); }
+.select-value-color-purple { background-color: rgba(168, 129, 197, 0.27); }
+.select-value-color-green { background-color: rgba(123, 183, 129, 0.27); }
+.select-value-color-gray { background-color: rgba(84, 72, 49, 0.15); }
+.select-value-color-transparentGray { background-color: undefined; }
+.select-value-color-translucentGray { background-color: undefined; }
+.select-value-color-orange { background-color: rgba(224, 124, 57, 0.27); }
+.select-value-color-brown { background-color: rgba(210, 162, 141, 0.35); }
+.select-value-color-red { background-color: rgba(244, 171, 159, 0.4); }
+.select-value-color-yellow { background-color: rgba(236, 191, 66, 0.39); }
+.select-value-color-blue { background-color: rgba(93, 165, 206, 0.27); }
+.select-value-color-pageGlass { background-color: undefined; }
+.select-value-color-washGlass { background-color: undefined; }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="1bbeab1b-78b9-80a0-b97d-c8194d66d5b6" class="page sans"><header><img class="page-cover-image" src="https://www.isel.pt/sites/default/files/001_imagens_isel/Logotipos/ISEL%202025/01_ISEL-Logotipo-RGB_Horizontal-Principal-900%E2%94%AC%E2%95%91.png" style="object-position:center 50%"/><div class="page-header-icon page-header-icon-with-cover"><span class="icon">🦈</span></div><h1 class="page-title">Projeto RCp - P1</h1><p class="page-description"></p></header><div class="page-body"><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="1c1eab1b-78b9-8089-a7ee-cfe2b5c93072"><div style="font-size:1.5em"><img class="icon" src="https://www.notion.so/icons/user-circle-filled_gray.svg"/></div><div style="width:100%"><p id="1c1eab1b-78b9-801e-a290-e77639359347" class="">Gianni Floriddia - 51945</p><p id="1c1eab1b-78b9-80a6-9cee-e8f64dc251ca" class="">Pedro Marques - 51959</p><p id="1c1eab1b-78b9-8096-b960-eeb82728bd51" class="">Rodrigo Neves - 51452</p></div></figure><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="1c1eab1b-78b9-8034-97ed-f30f6ed07f8b"><div style="font-size:1.5em"><img class="icon" src="https://www.notion.so/icons/calendar-day_gray.svg"/></div><div style="width:100%"><p id="1c1eab1b-78b9-804b-b31b-c9a17778ee29" class="">07/04/2025</p></div></figure><hr id="1c1eab1b-78b9-8009-9270-f7d147c4b9e1"/><nav id="1bbeab1b-78b9-80b8-b62c-c5c79af2ad87" class="block-color-gray table_of_contents"><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#1bbeab1b-78b9-8055-94c9-dcd5195fcfd5">Fase 1</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#1bbeab1b-78b9-805d-9b7a-e706a0df6c23">Introdução</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#1bbeab1b-78b9-804f-aa40-c39c9fc2f3c4">1. Instalação e Configuração do Servidor Web</a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#1bbeab1b-78b9-80e8-92e2-f6c2a6a9ad37">1.1 Etapas de Instalação</a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#1bbeab1b-78b9-808e-94f0-df885339d615">1.2 Testando Acesso Local e Remoto</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#1bbeab1b-78b9-8077-b20e-fb1b0f55a6e1">2. Captura de Rede com Wireshark</a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#1bbeab1b-78b9-8056-ab1b-cfef96fc75bf">2.1 Capturando Requisição do Navegador</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#1bbeab1b-78b9-800d-9171-fa7a6f1b1616">3. Desenvolvimento do Cliente Web Personalizado</a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#1bbeab1b-78b9-80ba-ac84-ed172317adb0">3.1 Implementação</a></div></nav><h1 id="1bbeab1b-78b9-8055-94c9-dcd5195fcfd5" class="">Fase 1</h1><h2 id="1bbeab1b-78b9-805d-9b7a-e706a0df6c23" class="">Introdução</h2><p id="1bbeab1b-78b9-80c1-b58e-d1069f4d6971" class="">Nesta fase, configuramos um servidor web em uma máquina local, testamos sua acessibilidade e desenvolvemos um cliente web básico usando sockets brutos para interagir com o servidor. Além disso, capturamos o tráfego de rede usando Wireshark para analisar requisições e respostas HTTP.</p><h2 id="1bbeab1b-78b9-804f-aa40-c39c9fc2f3c4" class="">1. Instalação e Configuração do Servidor Web</h2><h3 id="1bbeab1b-78b9-80e8-92e2-f6c2a6a9ad37" class="">1.1 Etapas de Instalação</h3><ul id="1bbeab1b-78b9-8006-a970-f0bb9f0a4a20" class="bulleted-list"><li style="list-style-type:disc">Download e instalação do XAMPP</li></ul><ul id="1bbeab1b-78b9-80c3-925c-eba662b5ee24" class="bulleted-list"><li style="list-style-type:disc">Inicialização do servidor Apache através do painel de controle do XAMPP</li></ul><ul id="1bbeab1b-78b9-805a-8626-fa6f43588539" class="bulleted-list"><li style="list-style-type:disc">Verificação do funcionamento do servidor acessando <code>http://127.0.0.1/</code></li></ul><div id="1bbeab1b-78b9-80a5-aa7e-c41766465fc7" class="column-list"><div id="1bbeab1b-78b9-808d-bb1e-c8eb25614c36" style="width:62.5%" class="column"><figure id="1bbeab1b-78b9-809c-ba2c-c3ca73379c7b" class="image"><a href="image.png"><img style="width:659.96533203125px" src="image.png"/></a></figure></div><div id="1bbeab1b-78b9-80a5-b943-d1814a8b6223" style="width:37.5%" class="column"><figure id="1bbeab1b-78b9-8032-a4da-fb1290592382" class="image"><a href="image%201.png"><img style="width:331.9618225097656px" src="image%201.png"/></a></figure></div></div><h3 id="1bbeab1b-78b9-808e-94f0-df885339d615" class="">1.2 Testando Acesso Local e Remoto</h3><ul id="1bbeab1b-78b9-802e-84f2-c79fe9638ff6" class="bulleted-list"><li style="list-style-type:disc">Identificação do endereço IPv4 local usando <code>ipconfig</code> </li></ul><ul id="1bbeab1b-78b9-80db-8172-fe740a240e28" class="bulleted-list"><li style="list-style-type:disc">Acesso ao servidor de outro dispositivo na mesma rede usando o IP local</li></ul><ul id="1bbeab1b-78b9-801d-8ad3-cbeb89b581df" class="bulleted-list"><li style="list-style-type:disc">Desativação temporária do firewall em caso de problemas de conexão</li></ul><div id="1c1eab1b-78b9-80e1-85de-ce95865d78ee" class="column-list"><div id="1c1eab1b-78b9-8022-a03b-ec8b0eb21081" style="width:85.00000000000001%" class="column"><figure id="1bbeab1b-78b9-8038-9fd3-d8038aa4c605" class="image"><a href="Screenshot_20250319-232540.png"><img style="width:576px" src="Screenshot_20250319-232540.png"/></a></figure></div><div id="1c1eab1b-78b9-8014-ae99-ce818d14af15" style="width:15%" class="column"><p id="1c1eab1b-78b9-8000-9bce-fe2433e17db1" class="">   </p><p id="1c1eab1b-78b9-802e-a55c-e99ccfb27c66" class="">
+</p></div></div><ul id="1c1eab1b-78b9-8034-a57a-d62d82b95719" class="bulleted-list"><li style="list-style-type:disc">O servidor XAMPP foi configurado com sucesso, como evidenciado pela página inicial do Apache mostrada na primeira captura de tela</li></ul><ul id="1c1eab1b-78b9-8015-aa8f-d5d1a25e58e6" class="bulleted-list"><li style="list-style-type:disc">O acesso remoto foi testado com êxito através de um dispositivo móvel na mesma rede local, demonstrando a correta configuração de rede</li></ul><ul id="1c1eab1b-78b9-806c-ae01-e9ad26cb4286" class="bulleted-list"><li style="list-style-type:disc">Não houve necessidade de ajustes no firewall, indicando uma configuração de rede adequada</li></ul><h2 id="1bbeab1b-78b9-8077-b20e-fb1b0f55a6e1" class="">2. Captura de Rede com Wireshark</h2><h3 id="1bbeab1b-78b9-8056-ab1b-cfef96fc75bf" class="">2.1 Capturando Requisição do Navegador</h3><ul id="1bbeab1b-78b9-80fb-81a3-c45d008fd12b" class="bulleted-list"><li style="list-style-type:disc">Abertura do Wireshark e início da captura de pacotes na interface de rede ativa</li></ul><ul id="1bbeab1b-78b9-8047-bcc4-db5a56cc1bf9" class="bulleted-list"><li style="list-style-type:disc">Acesso a <code>http://127.0.0.1/</code> no navegador</li></ul><ul id="1bbeab1b-78b9-8017-b9dc-dce60ef49248" class="bulleted-list"><li style="list-style-type:disc">Interrupção da captura e análise dos cabeçalhos de requisição/resposta HTTP</li></ul><figure id="1bbeab1b-78b9-8090-b53a-de2be6b07623" class="image"><a href="image%202.png"><img style="width:709.9479370117188px" src="image%202.png"/></a></figure><p id="1c1eab1b-78b9-80eb-973a-fd91a26c2919" class="">A captura do Wireshark revelou o processo completo de comunicação HTTP:</p><ul id="1c1eab1b-78b9-8029-a4d1-efa14b68ecc3" class="bulleted-list"><li style="list-style-type:disc">Estabelecimento bem-sucedido da conexão TCP</li></ul><ul id="1c1eab1b-78b9-80a7-b7fe-c25b3e86ffa5" class="bulleted-list"><li style="list-style-type:disc">Requisições HTTP GET claramente visíveis nos pacotes capturados</li></ul><ul id="1cbeab1b-78b9-80e9-9c8e-dc99b72b2878" class="bulleted-list"><li style="list-style-type:disc">Resposta do servidor 302 Found, significando que a página foi movida. De seguida faz um novo get com a nova localização.</li></ul><ul id="1c1eab1b-78b9-80d4-bad6-cec227e6bec9" class="bulleted-list"><li style="list-style-type:disc">Respostas do servidor com código 200 OK, confirmando o funcionamento correto</li></ul><ul id="1c1eab1b-78b9-808a-93b1-ed972be99ce6" class="bulleted-list"><li style="list-style-type:disc">O servidor processa requisições individuais para cada componente da página, incluindo arquivos JavaScript, CSS e recursos de imagem, garantindo o carregamento completo do conteúdo</li></ul><h2 id="1bbeab1b-78b9-800d-9171-fa7a6f1b1616" class="">3. Desenvolvimento do Cliente Web Personalizado</h2><h3 id="1bbeab1b-78b9-80ba-ac84-ed172317adb0" class="">3.1 Implementação</h3><ul id="1bbeab1b-78b9-80fa-9803-dbc8548c4b7e" class="bulleted-list"><li style="list-style-type:disc">Desenvolvimento de um cliente Python usando sockets (sem bibliotecas HTTP)</li></ul><ul id="1bbeab1b-78b9-803f-a005-f0bce7b31f1f" class="bulleted-list"><li style="list-style-type:disc">Estabelecimento de conexão TCP com o servidor</li></ul><ul id="1bbeab1b-78b9-80fd-bbc8-c6b53effc305" class="bulleted-list"><li style="list-style-type:disc">Envio de requisição HTTP GET</li></ul><ul id="1bbeab1b-78b9-8056-89da-f05615a3fa26" class="bulleted-list"><li style="list-style-type:disc">Recebimento e tratamento da resposta HTTP</li></ul><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="1bbeab1b-78b9-8060-8695-f589ff6c5135" class="code"><code class="language-Python">import socket
+import re
+
+ip = &quot;127.0.0.1&quot;
+port = 80
+
+#Envia uma requisição HTTP GET para o host e retorna a resposta completa.
+def send_request(host, path=&quot;/&quot;):
+    client_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    try:
+        client_socket.connect((host, port))
+        request = &quot;GET {} HTTP/1.1\r\nHost: {}\r\nConnection: close\r\n\r\n&quot;.format(path, host)
+        client_socket.sendall(request.encode())
+        response = client_socket.recv(4096).decode()
+        return response
+    finally:
+        client_socket.close()
+
+#Lida com a resposta do servidor e segue redirecionamentos ou reenvia requisições em caso de erro.
+def handle_response(host, path=&quot;/&quot;, retries=3):
+    while retries &gt; 0:
+        response = send_request(host, path)
+        first_line = response.split(&quot;\r\n&quot;)[0]
+        print(&quot;-----------------&quot;)
+        print(first_line)
+        print(&quot;-----------------&quot;)
+
+        if &quot;200 OK&quot; in first_line:
+            print(&quot;✅ Sucesso! Exibindo a página:&quot;)
+            print(response)
+            return response
+        elif &quot;301&quot; in first_line or &quot;302&quot; in first_line:
+            print(&quot;🔀 Redirecionamento detectado.&quot;)
+            match = re.search(r&quot;Location: (.+?)\r\n&quot;, response, re.IGNORECASE)
+            if match:
+                new_url = match.group(1).strip()
+                print(f&quot;➡️ Seguindo redirecionamento para: {new_url}&quot;)
+
+                # Extrair host e caminho do novo URL
+                if new_url.startswith(&quot;http&quot;):
+                    new_host = new_url.split(&quot;/&quot;)[2]  # Pega o domínio
+                    new_path = &quot;/&quot; + &quot;/&quot;.join(new_url.split(&quot;/&quot;)[3:])  # Pega o caminho
+                else:
+                    new_host = host  # Mesmo host
+                    new_path = new_url  # Apenas o novo caminho
+
+                #Solução recursiva, irá voltar a entrar na mesma função, mas desta vez irá dar outro código
+                return handle_response(new_host, new_path, retries)
+            else:
+                print(&quot;⚠️ Redirecionamento sem cabeçalho &#x27;Location&#x27;.&quot;)
+        elif &quot;400&quot; in first_line or &quot;500&quot; in first_line:
+            print(&quot;⚠️ Erro detectado, tentando novamente...&quot;)
+            retries -= 1
+        else:
+            print(&quot;ℹ️ Resposta inesperada:&quot;)
+            print(response)
+            return response
+
+    print(&quot;❌ Falha após múltiplas tentativas.&quot;)
+    return None
+
+handle_response(ip)</code></pre><div id="1c5eab1b-78b9-8023-9914-efb0724dd849" class="column-list"><div id="1c5eab1b-78b9-8053-b2da-c18c7c45e4d3" style="width:62.5%" class="column"><figure id="1c5eab1b-78b9-8056-8c49-ee0c1065f8d6" class="image"><a href="image%203.png"><img style="width:709.976806640625px" src="image%203.png"/></a></figure></div><div id="1c5eab1b-78b9-80ed-87cb-c4598810b3ae" style="width:37.49999999999999%" class="column"><figure id="1c1eab1b-78b9-8004-bf58-e05130dcaee0" class="image"><a href="Imagem_WhatsApp_2025-03-25_as_10.18.47_35ab1936.jpg"><img style="width:288px" src="Imagem_WhatsApp_2025-03-25_as_10.18.47_35ab1936.jpg"/></a></figure></div></div><p id="1cbeab1b-78b9-803b-9c3e-c3e0be509810" class="">Quando um servidor responde com <strong>302 Found</strong>, significa que o recurso solicitado foi temporariamente movido para um novo URL. Esse código de status é acompanhado de um cabeçalho <code>Location</code>, que indica o novo endereço para onde o cliente deve redirecionar a requisição.</p><p id="1cbeab1b-78b9-8083-acf3-ea7d1d256fcc" class="">No código fornecido, quando um <strong>302</strong> é detectado, o script extrai a URL de redirecionamento e reenvia a requisição para o novo destino. Isso permite que o cliente siga automaticamente o redirecionamento até obter a resposta final, como um código <strong>200 OK</strong> ou outro erro.</p><ul id="1c1eab1b-78b9-8036-8043-caa443a1936c" class="bulleted-list"><li style="list-style-type:disc">Capacidade de estabelecer conexão TCP com o servidor local e remoto</li></ul><ul id="1c1eab1b-78b9-8093-b281-eb783c4ceb47" class="bulleted-list"><li style="list-style-type:disc">Envio correto de requisições HTTP formatadas adequadamente</li></ul><ul id="1c1eab1b-78b9-800e-a049-f01eeedeb582" class="bulleted-list"><li style="list-style-type:disc">Tratamento apropriado das respostas do servidor, incluindo diferentes códigos de status</li></ul><ul id="1c1eab1b-78b9-8052-a89f-cfe8c96f5b5a" class="bulleted-list"><li style="list-style-type:disc">Funcionamento consistente tanto com endereço localhost (127.0.0.1) quanto com IP local</li></ul></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
